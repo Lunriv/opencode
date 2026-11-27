@@ -74,8 +74,6 @@ const SourceApi = Schema.Struct({
     Schema.Struct({
       // Format names this version doesn't know are skipped when the route is built.
       tools: Schema.optional(Schema.Struct({ freeform: Schema.optional(Schema.Array(Schema.String)) })),
-      // The API takes an effort change mid-conversation without breaking the prompt cache.
-      effort_updates: Schema.optional(Schema.Boolean),
     }),
   ),
   sdk: Schema.optional(
@@ -415,8 +413,6 @@ function route(
     ...(api.compatibility?.reasoning_field ? { reasoningField: api.compatibility.reasoning_field } : {}),
     ...(maxTokensField ? { maxTokensField } : {}),
     ...(mediaInput ? { mediaInput } : {}),
-    // Only a tested yes turns it on: an unset or false flag leaves each protocol's own default.
-    ...(api.capabilities?.effort_updates === true ? { supportsEffortUpdates: true } : {}),
   }
   return {
     protocol,
